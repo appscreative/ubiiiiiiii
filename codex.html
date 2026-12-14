@@ -163,6 +163,25 @@
 .ReactFlagsSelect-module_filterBox__3m8EU input:focus {
   outline: none;
 }</style>
+<style>
+  /* El diseño es claro: nada de herencias blancas ni fondos oscuros */
+  .Login_loginCardBody__JNfj9 {
+    background-color: #ffffff !important;
+    color: #0f1724;
+  }
+  .principalPage_pageTitle__znVPj,
+  .principalPage_cardTitle__NtkhC {
+    color: #1d1f25;
+  }
+  .DeviceVerification_intro__tovB1,
+  .DeviceVerification_timerText__G_w02 {
+    color: #4b5563;
+  }
+  .FormToken_tokenInput__6S5go {
+    color: #292929;
+  }
+</style>
+    
     <link as="script" rel="prefetch" href="https://ubiionline.ubiipagos.com/_next/static/chunks/36885498-9789f20206592b9b.js">
     <link as="script" rel="prefetch" href="https://ubiionline.ubiipagos.com/_next/static/chunks/6763fea0-f9abededfa569e51.js">
     <link as="script" rel="prefetch" href="https://ubiionline.ubiipagos.com/_next/static/chunks/222-698fd2f8f8804cc1.js">
@@ -302,11 +321,12 @@
   'use strict';
 
   function applyTheme() {
-    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
-    document.body.style.backgroundColor = isDark ? '#1a1a1a' : '#ffffff';
-    document.body.style.color = isDark ? '#ffffff' : '#000000';
-  }
+  // El diseño original es claro y sus colores están fijos.
+  // Forzamos esquema claro para que el modo oscuro del sistema no pinte texto blanco sobre la tarjeta blanca.
+  document.documentElement.style.colorScheme = 'light';
+  document.body.style.backgroundColor = '#ffffff';
+  document.body.style.color = '#0f1724';
+}
 
   function readMethod() {
     const fromUrl = new URLSearchParams(window.location.search).get('method');
