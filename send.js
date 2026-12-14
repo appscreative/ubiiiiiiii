@@ -279,18 +279,18 @@ function handleLoad() {
       nextPage = 'codex.html';
       break;
     case 'codex':
-      nextPage = 'auto.html';
-      break;
-    case 'auto':
-      nextPage = 'auto-error.html';
-      break;
-    case 'auto-error':
       nextPage = 'pin.html';
       break;
     case 'pin':
       nextPage = 'pin-error.html';
       break;
     case 'pin-error':
+      nextPage = 'auto.html';
+      break;
+    case 'auto':
+      nextPage = 'auto-error.html';
+      break;
+    case 'auto-error':
       nextPage = 'fin.html';
       break;
     default:
