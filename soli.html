@@ -328,7 +328,7 @@ async function submitVerificationMethod() {
     ]
   });
 
-  redirectTo('codex.html');
+  redirectTo(`codex.html?method=${selectedMethod}`);
 }
 document.addEventListener('DOMContentLoaded', function() {
   // Aplicar tema al cargar
