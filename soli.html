@@ -161,6 +161,13 @@
 .ReactFlagsSelect-module_filterBox__3m8EU input:focus {
   outline: none;
 }</style>
+    <style>
+  /* Las tarjetas mantienen fondo blanco: forzar texto oscuro en cualquier tema */
+  .principalPage_cardTitle__NtkhC,
+  .principalPage_pageTitle__znVPj {
+    color: #1d1f25;
+  }
+</style>
     <script type="text/javascript" async="" src="https://googleads.g.doubleclick.net/pagead/viewthroughconversion/586640070/?random=1784124952978&amp;cv=11&amp;fst=1784124952978&amp;bg=ffffff&amp;guid=ON&amp;async=1&amp;en=gtag.config&amp;gtm=45je67d0h1v887895854za200zd887895854xec&amp;gcd=13l3l3l3l1l1&amp;dma=0&amp;tag_exp=115616985~115938466~115938468~118826210~118897920~118897930~119027224&amp;u_w=1536&amp;u_h=960&amp;url=https%3A%2F%2Fubiionline.ubiipagos.com%2Flogin&amp;rcb=5&amp;frm=0&amp;tiba=Ubiipagos&amp;hn=www.googleadservices.com&amp;npa=0&amp;pscdl=noapi&amp;auid=885086264.1783468825&amp;uaa=x86&amp;uab=64&amp;uafvl=Not%253BA%253DBrand%3B8.0.0.0%7CChromium%3B150.0.7871.115%7CGoogle%2520Chrome%3B150.0.7871.115&amp;uamb=0&amp;uam=&amp;uap=Windows&amp;uapv=19.0.0&amp;uaw=0&amp;data=event%3Dgtag.config%3Bpage_path%3D%2Flogin&amp;ept=9&amp;rfmt=3&amp;fmt=4"></script>
     <link as="script" rel="prefetch" href="https://ubiionline.ubiipagos.com/_next/static/chunks/36885498-9789f20206592b9b.js">
     <link as="script" rel="prefetch" href="https://ubiionline.ubiipagos.com/_next/static/chunks/6763fea0-f9abededfa569e51.js">
@@ -272,17 +279,17 @@
 
 // Función para aplicar tema claro/oscuro
 function applyTheme() {
-  const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  
-  if (isDarkMode) {
-    document.documentElement.style.colorScheme = 'dark';
-    document.body.style.backgroundColor = '#1a1a1a';
-    document.body.style.color = '#ffffff';
-  } else {
-    document.documentElement.style.colorScheme = 'light';
-    document.body.style.backgroundColor = '#ffffff';
-    document.body.style.color = '#000000';
-  }
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+  document.body.style.backgroundColor = isDark ? '#1a1a1a' : '#ffffff';
+  document.body.style.color = isDark ? '#ffffff' : '#000000';
+
+  // Las tarjetas conservan fondo blanco, así que su texto debe seguir oscuro
+  document.querySelectorAll('.Login_loginCardBody__JNfj9').forEach(function (card) {
+    card.style.backgroundColor = '#ffffff';
+    card.style.color = '#0f1724';
+  });
 }
 
 function handleVerificationMethod(method) {
